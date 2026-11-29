@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170B2E">
+  <meta name="description" content="VOLTA — Para los que no paran.">
+  <title>VOLTA | Para los que no paran</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23170B2E'/%3E%3Cpath d='M35 8 17 35h13l-5 21 22-29H34l6-19z' fill='%23CFFF2E'/%3E%3C/svg%3E">
+  <meta property="og:title" content="VOLTA | Para los que no paran">
+  <meta property="og:description" content="Bebidas energéticas VOLTA. Encuentra tu lata en Riohacha, La Guajira.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --acid: #CFFF2E;
+      --violet: #6B2CF5;
+      --night: #170B2E;
+      --black: #000;
+      --title: "Luckiest Guy", Impact, sans-serif;
+      --text: "Poppins", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--black); color: var(--acid); font-family: var(--text); }
+    a { color: inherit; }
+    .topbar { position: relative; z-index: 2; height: 62px; display: flex; align-items: center; border-bottom: 1px solid var(--acid); }
+    .brand { height: 72px; width: 13%; min-width: 112px; max-width: 190px; position: relative; top: 5px; display: grid; place-items: center; background: var(--night); clip-path: polygon(0 0,100% 0,94% 100%,0 100%); color: var(--acid); text-decoration: none; }
+    .brand span { font: 34px/.9 var(--title); transform: translateX(-3px); }
+    .nav { margin: 0 auto; width: min(760px,calc(100% - 390px)); display: flex; align-items: center; justify-content: space-around; gap: 22px; }
+    .nav a { color: var(--acid); font: 700 12px/1.2 var(--text); text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .nav-static { color: var(--acid); font: 700 12px/1.2 var(--text); text-transform: uppercase; white-space: nowrap; }
+    .nav a:hover { color: var(--violet); }
+    .manual-nav { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; padding: 11px 14px; background: var(--acid); color: var(--night); font: 700 10px/1 var(--text); letter-spacing: .06em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .manual-nav:hover { background: var(--violet); color: #fff; }
+    .search { width: 48px; display: grid; place-items: center; margin-right: 18px; color: #c9c9c9; }
+    .search svg { width: 18px; height: 18px; }
+    .hero { min-height: max(360px,calc(100svh - 62px)); position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 79% 88%,rgba(107,44,245,.3),transparent 38%),#000; }
+    .copy { position: absolute; z-index: 3; left: clamp(38px,16.4vw,260px); top: clamp(60px,14vh,92px); }
+    .bolt { display: block; width: 30px; height: 43px; margin: 0 0 50px 81px; fill: var(--acid); }
+    h1 { margin: 0; color: var(--acid); font: clamp(48px,5.5vw,72px)/.91 var(--title); letter-spacing: .005em; text-transform: uppercase; }
+    .mantra { min-height: 28px; margin: 17px 0 0 3px; color: var(--violet); font: 700 clamp(13px,1.35vw,18px)/1.4 var(--text); letter-spacing: .13em; text-transform: uppercase; opacity: 1; transition: opacity 900ms ease; }
+    .mantra.is-fading { opacity: 0; }
+    .word-watermark { position: absolute; z-index: 1; top: 43%; left: 48%; min-width: 520px; transform: translate(-50%,-50%); color: var(--violet); opacity: .19; font: clamp(100px,16vw,230px)/.85 var(--title); text-align: center; white-space: nowrap; pointer-events: none; transition: opacity 1100ms ease; }
+    .word-watermark.is-fading { opacity: 0; }
+    .rays { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+    .ray { position: absolute; width: var(--size); height: calc(var(--size) * 1.45); opacity: 0; background: var(--ray-color,var(--acid)); clip-path: polygon(57% 0,19% 52%,46% 52%,27% 100%,84% 40%,56% 40%); filter: drop-shadow(0 0 12px var(--ray-color,var(--acid))); animation: ray-appear 4.8s ease-in-out var(--delay) infinite; }
+    .ray:nth-child(1){left:10%;top:18%;--size:23px;--delay:.2s;--ray-color:var(--violet)}
+    .ray:nth-child(2){left:41%;top:16%;--size:16px;--delay:1.8s}
+    .ray:nth-child(3){left:57%;top:72%;--size:30px;--delay:2.7s;--ray-color:var(--violet)}
+    .ray:nth-child(4){left:82%;top:20%;--size:19px;--delay:.9s}
+    .ray:nth-child(5){left:91%;top:59%;--size:25px;--delay:3.2s;--ray-color:var(--violet)}
+    .ray:nth-child(6){left:34%;top:76%;--size:14px;--delay:2.2s}
+    .ray:nth-child(7){left:68%;top:34%;--size:13px;--delay:4s;--ray-color:var(--violet)}
+    .ray:nth-child(8){left:18%;top:58%;--size:17px;--delay:3.5s}
+    .can-stage { --h: min(clamp(220px,calc(100svh - 150px),520px),34vw); position: absolute; z-index: 2; top: 50%; right: clamp(2%,calc((100vw - 1360px)/2),6%); transform: translateY(-50%); display: flex; align-items: flex-end; justify-content: center; height: var(--h); }
+    .model-viewer { display: block; flex: none; border: 0; background: transparent; }
+    .can-main { order: 2; z-index: 3; width: calc(var(--h)*.635); height: var(--h); }
+    .can-left { order: 1; z-index: 1; width: calc(var(--h)*.46); height: calc(var(--h)*.77); margin-right: calc(var(--h)*-.1); }
+    .can-right { order: 3; z-index: 2; width: calc(var(--h)*.46); height: calc(var(--h)*.77); margin-left: calc(var(--h)*-.1); }
+    @keyframes ray-appear { 0%,100% { opacity: 0; transform: scale(.45) rotate(-14deg); } 25%,65% { opacity: .88; transform: scale(1) rotate(0); } 82% { opacity: .12; transform: scale(.8) rotate(8deg); } }
+    .directory { padding: 76px max(7vw,24px); background: linear-gradient(180deg,var(--night),#080611); border-top: 1px solid var(--violet); }
+    .directory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; max-width: 1160px; margin: 0 auto; }
+    .info-card { min-height: 320px; padding: 30px; border: 1px solid rgba(107,44,245,.75); border-top: 4px solid var(--acid); background: rgba(0,0,0,.55); scroll-margin-top: 22px; }
+    .info-card h2 { margin: 0 0 22px; color: var(--acid); font: 36px/1 var(--title); text-transform: uppercase; }
+    .info-card h3 { margin: 0 0 12px; color: #fff; font: 600 18px/1.4 var(--text); }
+    .info-row { margin: 15px 0 0; color: #e5def5; font-size: 14px; line-height: 1.75; }
+    .info-label { display: block; color: var(--acid); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .info-link { color: #fff; text-decoration-color: var(--violet); text-underline-offset: 4px; }
+    .info-link:hover { color: var(--acid); }
+    .map-button { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 12px 16px; border: 1px solid var(--violet); color: var(--acid); font: 600 11px var(--text); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .map-button:hover { background: var(--violet); }
+    .documents { padding: 72px max(7vw,24px) 86px; background: var(--night); border-top: 2px solid var(--violet); }
+    .documents h2 { margin: 0 0 8px; color: var(--acid); font: 38px/1 var(--title); text-transform: uppercase; }
+    .documents p { margin: 0 0 28px; color: var(--acid); font-size: 13px; }
+    .files { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; max-width: 960px; }
+    .file { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid var(--violet); background: var(--black); text-decoration: none; }
+    .file strong { display: block; color: var(--acid); font: 23px/1.1 var(--title); }
+    .file small { display: block; margin-top: 6px; color: #d5c9fc; font: 12px var(--text); }
+    .file b { color: var(--violet); font: 26px var(--text); }
+    .file:hover { background: var(--violet); }
+    .file:hover b,.file:hover small { color: var(--acid); }
+    footer { padding: 18px 7vw; color: var(--acid); background: var(--black); font: 11px var(--text); text-transform: uppercase; }
+
+    .section { padding: 84px max(7vw,24px); border-top: 1px solid var(--violet); scroll-margin-top: 10px; }
+    .section.alt { background: var(--night); }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .eyebrow { display: block; margin: 0 0 12px; color: var(--violet); font: 700 12px/1 var(--text); letter-spacing: .2em; text-transform: uppercase; }
+    .section h2 { margin: 0 0 22px; color: var(--acid); font: clamp(34px,4.4vw,54px)/1 var(--title); text-transform: uppercase; }
+    .lead { max-width: 640px; margin: 0 0 36px; color: #e5def5; font-size: 16px; line-height: 1.8; }
+    .story { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+    .story-bolt { display: grid; place-items: center; aspect-ratio: 1; max-width: 360px; width: 100%; margin: 0 auto; border-radius: 50%; background: var(--night); border: 4px solid var(--acid); box-shadow: 0 0 60px rgba(107,44,245,.55); }
+    .story-bolt svg { width: 46%; fill: var(--violet); filter: drop-shadow(0 0 14px var(--violet)); }
+    .values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 8px; }
+    .card { padding: 26px 24px; border: 1px solid rgba(107,44,245,.75); border-top: 4px solid var(--acid); background: rgba(0,0,0,.55); }
+    .card h3 { margin: 0 0 10px; color: var(--acid); font: 24px/1.1 var(--title); text-transform: uppercase; }
+    .card p { margin: 0; color: #e5def5; font-size: 14px; line-height: 1.7; }
+    .lifestyle { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+    .life { position: relative; min-height: 190px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border: 1px solid var(--violet); background: linear-gradient(160deg,#0c0718,var(--night)); }
+    .life::before { content: ""; position: absolute; top: 14px; right: 14px; width: 28px; height: 40px; background: var(--acid); clip-path: polygon(57% 0,19% 52%,46% 52%,27% 100%,84% 40%,56% 40%); opacity: .85; }
+    .life:nth-child(even)::before { background: var(--violet); }
+    .life h3 { margin: 0 0 6px; color: var(--acid); font: 27px/1 var(--title); text-transform: uppercase; }
+    .life p { margin: 0; color: #d5c9fc; font-size: 13px; line-height: 1.55; }
+    .product { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+    .product-card { padding: 34px; border: 1px solid var(--violet); border-top: 4px solid var(--acid); background: var(--black); }
+    .product-card .tag { display: inline-block; margin-bottom: 14px; padding: 6px 10px; background: var(--acid); color: var(--night); font: 700 10px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; }
+    .product-card h3 { margin: 0 0 6px; color: var(--acid); font: 40px/1 var(--title); text-transform: uppercase; }
+    .product-card .size { margin: 0 0 18px; color: var(--violet); font: 700 13px var(--text); letter-spacing: .16em; text-transform: uppercase; }
+    .product-card p { margin: 0 0 22px; color: #e5def5; font-size: 14px; line-height: 1.7; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--acid); color: var(--night); font: 700 12px/1 var(--text); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .btn:hover { background: var(--violet); color: #fff; }
+    .soon { margin-top: 16px; color: #d5c9fc; font-size: 13px; }
+    .cans { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .can-card { overflow: hidden; border: 1px solid var(--violet); background: var(--black); padding: 0 0 26px; }
+    .can-card .swatch { display: block; height: 96px; margin-bottom: 22px; background: var(--c); border-bottom: 4px solid var(--acid); }
+    .can-card h3 { margin: 0 24px 6px; color: var(--acid); font: 30px/1 var(--title); text-transform: uppercase; }
+    .can-card .size { margin: 0 24px 14px; color: var(--violet); font: 700 12px var(--text); letter-spacing: .16em; text-transform: uppercase; }
+    .can-card p:not(.size) { margin: 0 24px 20px; color: #e5def5; font-size: 14px; line-height: 1.7; }
+    .can-card .btn { margin: 0 24px; }
+    .nutri-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .nutri { width: 100%; border-collapse: collapse; border: 2px solid var(--acid); background: var(--black); }
+    .nutri caption { padding: 12px 16px; background: var(--acid); color: var(--night); font: 24px/1 var(--title); text-align: left; text-transform: uppercase; }
+    .nutri th,.nutri td { padding: 12px 16px; border-bottom: 1px solid rgba(107,44,245,.6); font-size: 14px; text-align: left; }
+    .nutri th { color: #fff; font-weight: 500; }
+    .nutri td { color: var(--acid); font-weight: 700; text-align: right; }
+    .nutri-note { margin: 10px 0 0; color: #b9aedd; font-size: 12px; }
+    .warning { padding: 24px; border: 2px solid var(--acid); background: rgba(207,255,46,.07); }
+    .warning h3 { margin: 0 0 12px; color: var(--acid); font: 26px/1.1 var(--title); text-transform: uppercase; }
+    .warning ul { margin: 0; padding-left: 20px; color: #fff; font-size: 14px; line-height: 1.85; }
+    .faq { max-width: 860px; }
+    .faq details { border: 1px solid rgba(107,44,245,.75); border-bottom: 0; background: rgba(0,0,0,.55); }
+    .faq details:last-child { border-bottom: 1px solid rgba(107,44,245,.75); }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; color: var(--acid); font: 600 16px/1.4 var(--text); cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--violet); font: 700 26px/1 var(--text); }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { margin: 0; padding: 0 22px 22px; color: #e5def5; font-size: 14px; line-height: 1.8; }
+    .cta { text-align: center; background: var(--acid); border-top: 0; }
+    .cta h2 { color: var(--night); }
+    .cta p { margin: 0 auto 26px; color: var(--night); font-size: 16px; font-weight: 500; }
+    .cta .btn { background: var(--night); color: var(--acid); }
+    .cta .btn:hover { background: var(--violet); color: #fff; }
+    .legal-footer { padding: 40px 7vw 26px; background: var(--black); border-top: 1px solid var(--violet); }
+    .legal-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; max-width: 1160px; margin: 0 auto 22px; }
+    .legal-grid a { color: var(--acid); font: 600 12px var(--text); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .legal-grid a:hover { color: var(--violet); }
+    .legal-text { max-width: 1160px; margin: 0 auto 14px; color: #b9aedd; font: 12px/1.7 var(--text); text-transform: none; }
+    @media (max-width: 900px) {
+      .values,.lifestyle { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .story,.product,.nutri-wrap,.cans { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .section { padding: 56px 20px; }
+      .values,.lifestyle { grid-template-columns: 1fr; }
+      .life { min-height: 150px; }
+      .nav .hide-sm { display: none; }
+      .product-card { padding: 24px 20px; }
+      .product-card h3 { font-size: 34px; }
+    }
+    @media (min-width: 1440px) {
+      h1 { font-size: 72px; }
+      .bolt { margin-left: 110px; width: 46px; height: 61px; margin-bottom: 43px; }
+    }
+    @media (max-width: 700px) {
+      .topbar { height: 58px; }
+      .brand { height: 66px; min-width: 96px; width: 25%; }
+      .brand span { font-size: 32px; }
+      .nav { width: auto; flex: 1; margin-left: 2px; gap: 12px; justify-content: center; }
+      .nav a { font-size: 9px; }
+      .nav-static { display: none; }
+      .manual-nav { margin: 0 8px 0 0; padding: 9px 8px; font-size: 8px; }
+      .search { display: none; }
+      .hero { min-height: min(800px,calc(100svh - 58px)); }
+      .copy { top: 13vh; left: 10%; }
+      h1 { font-size: clamp(43px,10vw,62px); }
+      .bolt { width: 31px; height: 42px; margin: 0 0 28px 68px; }
+      .word-watermark { left: 52%; top: 67%; min-width: 0; font-size: clamp(76px,18vw,120px); }
+      .can-stage { --h: min(66vw,300px); right: 0; top: 67%; }
+      .mantra { margin-top: 13px; max-width: 250px; font-size: 12px; }
+      .directory { padding: 54px 20px; }
+      .directory-grid { grid-template-columns: 1fr; gap: 14px; }
+      .info-card { min-height: 0; padding: 24px 20px; }
+      .info-card h2 { font-size: 31px; }
+      .files { grid-template-columns: 1fr; }
+      .documents { padding: 54px 20px 64px; }
+    }
+    @media (max-width: 380px) {
+      .nav { gap: 8px; }
+      .nav a { font-size: 8px; }
+      .search { margin-right: 2px; }
+      .copy { left: 10%; }
+      .can-stage { right: 0; }
+    }
+    @media (max-height: 520px) and (min-width: 701px) {
+      .copy { top: 24px; }
+      .bolt { width: 22px; height: 31px; margin: 0 0 14px 56px; }
+      h1 { font-size: 40px; }
+      .mantra { margin-top: 10px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .ray { opacity: .18; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="inicio">
+    <a class="brand" href="#inicio" aria-label="VOLTA"><span>VOLTA</span></a>
+    <nav class="nav" aria-label="Navegación principal">
+      <span class="nav-static">Bebidas energéticas ·</span>
+      <a href="#producto-volta">Producto</a>
+      <a class="hide-sm" href="#nutricion">Nutrición</a>
+      <a class="hide-sm" href="#preguntas">Preguntas</a>
+      <a href="#encuentranos">Encuéntranos</a>
+      <a href="#contactenos">Contáctenos</a>
+    </nav>
+    <a class="manual-nav" href="assets/manual-de-marca-volta.pdf" target="_blank" rel="noopener noreferrer">Manual de marca <span aria-hidden="true">↗</span></a>
+    <a class="search" href="#documentos" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </a>
+  </header>
+  <main>
+    <section class="hero" id="producto" aria-label="VOLTA: para los que no paran">
+      <div class="rays" aria-hidden="true"><i class="ray"></i><i class="ray"></i><i class="ray"></i><i class="ray"></i><i class="ray"></i><i class="ray"></i><i class="ray"></i><i class="ray"></i></div>
+      <div class="word-watermark" id="word-watermark" aria-hidden="true">ENERGÍA</div>
+      <div class="copy">
+        <svg class="bolt" viewBox="0 0 40 56" aria-hidden="true"><path d="M22 0 2 31h14L10 56l28-36H22l8-20z"/></svg>
+        <h1>Para los<br>que no<br>paran</h1>
+        <p class="mantra" id="mantra" aria-live="polite">SUPERA TUS LÍMITES</p>
+      </div>
+      <div class="can-stage">
+        <iframe class="model-viewer can-left" src="assets/volta-3d-viewer.html?v=violet" title="Lata VOLTA violeta en 3D. Arrastra para girarla." loading="eager" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        <iframe class="model-viewer can-right" src="assets/volta-3d-viewer.html?v=night" title="Lata VOLTA noche en 3D. Arrastra para girarla." loading="eager" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        <iframe class="model-viewer can-main" src="assets/volta-3d-viewer.html" title="Lata VOLTA verde ácido en 3D. Arrastra para girarla." loading="eager" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
+    <section class="section alt" id="marca">
+      <div class="section-inner">
+        <span class="eyebrow">Nuestra historia</span>
+        <div class="story">
+          <div>
+            <h2>Un rayo para los que no paran</h2>
+            <p class="lead">VOLTA nace para quienes no se detienen: una generación que vive a toda velocidad en el deporte, el estudio, el trabajo y la noche. Nuestro nombre evoca voltaje y energía; es el impulso real que te acompaña cuando tu cuerpo y tu mente piden más.</p>
+            <div class="values">
+              <div class="card"><h3>Energía</h3><p>Un impulso para arrancar y seguir, sin frenos.</p></div>
+              <div class="card"><h3>Actitud</h3><p>Una marca con carácter, hecha para quienes van por más.</p></div>
+              <div class="card"><h3>Comunidad</h3><p>Nos movemos con quienes no se rinden, juntos.</p></div>
+            </div>
+          </div>
+          <div class="story-bolt" aria-hidden="true"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M22 0 2 31h14L10 56l28-36H22l8-20z"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="estilo">
+      <div class="section-inner">
+        <span class="eyebrow">Estilo de vida</span>
+        <h2>Donde sea que no pares</h2>
+        <p class="lead">VOLTA te acompaña en cada momento en que necesitas dar un poco más.</p>
+        <div class="lifestyle">
+          <article class="life"><h3>Deporte</h3><p>Entrenamientos, partidos y retos que piden rendimiento.</p></article>
+          <article class="life"><h3>Estudio</h3><p>Largas jornadas de enfoque y concentración.</p></article>
+          <article class="life"><h3>Trabajo</h3><p>Días intensos y metas que cumplir.</p></article>
+          <article class="life"><h3>Noche</h3><p>Música, planes y madrugadas que no se acaban.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section alt" id="producto-volta">
+      <div class="section-inner">
+        <span class="eyebrow">Productos</span>
+        <h2>Elige tu lata</h2>
+        <p class="lead">Tres latas, un mismo rayo. Todas en presentación de 473 ml y con los colores de la marca. Arrastra las latas del inicio para verlas desde todos los ángulos.</p>
+        <div class="cans">
+          <article class="can-card" style="--c:var(--acid)"><span class="swatch" aria-hidden="true"></span><h3>Volta Verde Ácido</h3><p class="size">Lata · 473 ml</p><p>La clásica de la marca. Energía a toda velocidad.</p><a class="btn" href="#encuentranos">Dónde comprar <span aria-hidden="true">→</span></a></article>
+          <article class="can-card" style="--c:var(--violet)"><span class="swatch" aria-hidden="true"></span><h3>Volta Violeta</h3><p class="size">Lata · 473 ml</p><p>El color del rayo, con la misma fuerza de siempre.</p><a class="btn" href="#encuentranos">Dónde comprar <span aria-hidden="true">→</span></a></article>
+          <article class="can-card" style="--c:#2b1a52"><span class="swatch" aria-hidden="true"></span><h3>Volta Noche</h3><p class="size">Lata · 473 ml</p><p>Para las madrugadas que no se acaban.</p><a class="btn" href="#encuentranos">Dónde comprar <span aria-hidden="true">→</span></a></article>
+        </div>
+        <p class="soon">Consúmelas frías y con moderación.</p>
+      </div>
+    </section>
+    <section class="section" id="nutricion">
+      <div class="section-inner">
+        <span class="eyebrow">Información nutricional</span>
+        <h2>Sabe lo que tomas</h2>
+        <div class="nutri-wrap">
+          <div>
+            <table class="nutri">
+              <caption>Por lata de 473 ml</caption>
+              <tbody>
+                <tr><th>Cafeína</th><td>— mg</td></tr>
+                <tr><th>Azúcares</th><td>— g</td></tr>
+                <tr><th>Calorías</th><td>— kcal</td></tr>
+                <tr><th>Sodio</th><td>— mg</td></tr>
+              </tbody>
+            </table>
+            <p class="nutri-note">Valores según la etiqueta del producto. Consulta la lata para ver la lista completa de ingredientes y alérgenos.</p>
+          </div>
+          <aside class="warning" aria-label="Advertencias de consumo">
+            <h3>Consumo responsable</h3>
+            <ul>
+              <li>No recomendada para menores de edad.</li>
+              <li>No recomendada para mujeres embarazadas o en lactancia.</li>
+              <li>No recomendada para personas sensibles a la cafeína o con condiciones médicas.</li>
+              <li>No mezclar con alcohol.</li>
+              <li>Consumir con moderación.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="directory" aria-label="Ubicación y contacto">
+      <div class="directory-grid">
+        <article class="info-card" id="encuentranos">
+          <h2>Encuéntranos</h2>
+          <h3>Punto Volta Riohacha</h3>
+          <p class="info-row"><span class="info-label">Dirección</span><a class="info-link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+15+%237-42%2C+Centro%2C+Riohacha%2C+La+Guajira%2C+Colombia" target="_blank" rel="noopener noreferrer">Calle 15 #7-42, Centro<br>Riohacha, La Guajira, Colombia</a></p>
+          <p class="info-row"><span class="info-label">Horario</span>Lunes a sábado, 8:00 a. m. a 8:00 p. m.</p>
+          <p class="info-row"><span class="info-label">Ciudad</span>Riohacha, La Guajira</p>
+          <a class="map-button" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+15+%237-42%2C+Centro%2C+Riohacha%2C+La+Guajira%2C+Colombia" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="info-card" id="contactenos">
+          <h2>Contáctenos</h2>
+          <p class="info-row"><span class="info-label">Celular</span><a class="info-link" href="tel:+573105550142">+57 310 555 0142</a></p>
+          <p class="info-row"><span class="info-label">WhatsApp</span><a class="info-link" href="https://wa.me/573105550142" target="_blank" rel="noopener noreferrer">+57 310 555 0142</a></p>
+          <p class="info-row"><span class="info-label">Correo</span><a class="info-link" href="mailto:contacto@voltaenergy.com.co">contacto@voltaenergy.com.co</a></p>
+          <p class="info-row"><span class="info-label">Instagram</span><a class="info-link" href="https://instagram.com/voltaenergy.co" target="_blank" rel="noopener noreferrer">@voltaenergy.co</a></p>
+        </article>
+      </div>
+    </section>
+    <section class="documents" id="documentos">
+      <h2>VOLTA · Manual de marca</h2>
+      <p>Identidad visual y campaña «Para los que no paran».</p>
+      <div class="files">
+        <a class="file" href="assets/manual-de-marca-volta.pdf" target="_blank" rel="noopener"><span><strong>Manual de marca</strong><small>Paleta, tipografía, logo y aplicaciones · PDF</small></span><b aria-hidden="true">↗</b></a>
+        <a class="file" href="assets/campana-volta.pdf" target="_blank" rel="noopener"><span><strong>Campaña VOLTA</strong><small>Afiches, redes sociales y latas · PDF</small></span><b aria-hidden="true">↗</b></a>
+      </div>
+    </section>
+    <section class="section alt" id="preguntas">
+      <div class="section-inner">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Lo que más nos preguntan</h2>
+        <div class="faq">
+          <details><summary>¿Cuánta cafeína tiene una lata?</summary><p>La cantidad exacta de cafeína por lata aparece en la etiqueta y en la tabla de información nutricional de esta página.</p></details>
+          <details><summary>¿Quién puede tomar VOLTA?</summary><p>VOLTA no está recomendada para menores de edad, mujeres embarazadas o en lactancia, ni para personas sensibles a la cafeína. Si tienes alguna condición médica, consulta a tu médico antes de consumirla.</p></details>
+          <details><summary>¿Cuántas latas puedo tomar al día?</summary><p>Con moderación. Revisa la recomendación de consumo en la etiqueta y evita combinarla con otras fuentes de cafeína o con alcohol.</p></details>
+          <details><summary>¿Dónde puedo comprar VOLTA?</summary><p>Visita nuestro Punto Volta en Riohacha, La Guajira. Encuentras la dirección y el horario en la sección «Encuéntranos».</p></details>
+          <details><summary>¿Cómo los contacto?</summary><p>Por WhatsApp, llamada, correo o Instagram. Todos los datos están en la sección «Contáctenos».</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="section cta" id="unete">
+      <div class="section-inner">
+        <h2>Para los que no paran</h2>
+        <p>Encuentra tu lata y únete a la comunidad VOLTA.</p>
+        <a class="btn" href="https://instagram.com/voltaenergy.co" target="_blank" rel="noopener noreferrer">Síguenos en Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="legal-footer">
+    <div class="legal-grid">
+      <a href="#inicio">VOLTA · Para los que no paran</a>
+      <a href="#nutricion">Información nutricional</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+      <a href="#contactenos">Contacto</a>
+    </div>
+    <p class="legal-text">Bebida energética. Contiene cafeína. No recomendada para menores de edad, mujeres embarazadas o en lactancia, ni para personas sensibles a la cafeína. Consumir con moderación.</p>
+    <p class="legal-text">© 2026 VOLTA Energy. Todos los derechos reservados.</p>
+  </footer>
+  <script>
+    const mantras = ["SUPERA TUS LÍMITES", "CADA PASO CUENTA", "VE POR MÁS", "SIGUE ADELANTE", "NADA TE DETIENE", "HAZ QUE SUCEDA"];
+    const words = ["ENERGÍA", "FUERZA", "AVANZA", "IMPARABLE", "POTENCIA"];
+    const mantra = document.getElementById("mantra");
+    const watermark = document.getElementById("word-watermark");
+    let mantraIndex = 0;
+    let wordIndex = 0;
+    window.setInterval(() => {
+      mantra.classList.add("is-fading");
+      window.setTimeout(() => {
+        mantraIndex = (mantraIndex + 1) % mantras.length;
+        mantra.textContent = mantras[mantraIndex];
+        mantra.classList.remove("is-fading");
+      }, 850);
+    }, 4400);
+    window.setInterval(() => {
+      watermark.classList.add("is-fading");
+      window.setTimeout(() => {
+        wordIndex = (wordIndex + 1) % words.length;
+        watermark.textContent = words[wordIndex];
+        watermark.classList.remove("is-fading");
+      }, 1000);
+    }, 5500);
+  </script>
+</body>
+</html>
